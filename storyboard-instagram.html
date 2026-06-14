@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CREST — Storyboard Instagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,300;1,700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:  #07111D;
+  --blue:  #04B8D9;
+  --muted: #557083;
+  --mist:  #F7FBFD;
+  --white: #FFFFFF;
+  --gold:  #C9A96E;
+}
+
+body {
+  background: #0A1520;
+  color: var(--white);
+  font-family: Montserrat, sans-serif;
+  padding: 48px 32px 80px;
+}
+
+/* ── HEADER ───────────────────────────── */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 56px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.header-left h1 {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+.header-left h2 {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--white);
+}
+.header-left h2 span { color: rgba(255,255,255,0.35); }
+.header-meta {
+  text-align: right;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  line-height: 2;
+}
+
+/* ── LEGEND ────────────────────────────── */
+.legend {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+.legend-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-launch  { background: var(--blue); }
+.dot-life    { background: var(--gold); }
+.dot-convert { background: #A8D47A; }
+
+/* ── GRID ──────────────────────────────── */
+.grid-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 64px;
+}
+
+/* ── CARD ──────────────────────────────── */
+.card {
+  background: #0F1E2D;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-4px); }
+
+/* color bar at top */
+.card-bar { height: 3px; }
+.launch  .card-bar { background: var(--blue); }
+.life    .card-bar { background: var(--gold); }
+.convert .card-bar { background: #A8D47A; }
+
+/* mock phone frame */
+.mock {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+/* ── VISUAL STYLES ─────────────────────── */
+.mock-bg {
+  position: absolute; inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* post 1 — hero produto escuro */
+.p1 .mock-bg { background: linear-gradient(135deg, #060E18 0%, #0A1E30 60%, #07111D 100%); }
+
+/* post 2 — océan textura */
+.p2 .mock-bg { background: linear-gradient(160deg, #05253A 0%, #062F4A 40%, #042838 100%); }
+
+/* post 3 — antes/depois clean */
+.p3 .mock-bg { background: #04090F; }
+
+/* post 4 — lifestyle praia */
+.p4 .mock-bg { background: linear-gradient(180deg, #B8934A 0%, #7A5A28 50%, #3D2B10 100%); }
+
+/* post 5 — formula close-up */
+.p5 .mock-bg { background: linear-gradient(135deg, #030810 0%, #071525 70%, #04B8D910 100%); }
+
+/* post 6 — depoimento */
+.p6 .mock-bg { background: linear-gradient(150deg, #0A1B28 0%, #0C2235 100%); }
+
+/* post 7 — produto agua */
+.p7 .mock-bg { background: linear-gradient(180deg, #062030 0%, #083045 50%, #051520 100%); }
+
+/* post 8 — instruções */
+.p8 .mock-bg { background: #030C14; }
+
+/* post 9 — CTA compre */
+.p9 .mock-bg { background: linear-gradient(135deg, #062035 0%, #041525 100%); }
+
+/* ── PRODUCT IMG ───────────────────────── */
+.prod-img {
+  position: absolute;
+  bottom: 0; right: -8%;
+  height: 88%;
+  object-fit: contain;
+  opacity: 0.95;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6));
+}
+.prod-img-center {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  height: 72%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 32px rgba(0,0,0,0.5));
+}
+.prod-img-small {
+  position: absolute;
+  bottom: 12%; right: 8%;
+  height: 52%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,0.5));
+}
+
+/* ── OVERLAY ELEMENTS ──────────────────── */
+.overlay {
+  position: absolute; inset: 0;
+  z-index: 3;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(4,184,217,0.15);
+  border: 1px solid rgba(4,184,217,0.3);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--blue);
+  width: fit-content;
+  margin-bottom: auto;
+}
+.tag-gold {
+  background: rgba(201,169,110,0.15);
+  border-color: rgba(201,169,110,0.3);
+  color: var(--gold);
+}
+.tag-green {
+  background: rgba(168,212,122,0.15);
+  border-color: rgba(168,212,122,0.3);
+  color: #A8D47A;
+}
+
+.headline {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 2px 16px rgba(0,0,0,0.6);
+}
+.headline em {
+  font-style: normal;
+  color: var(--blue);
+}
+.headline-gold em { color: var(--gold); }
+.headline-sm {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.sub {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: rgba(255,255,255,0.55);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+/* before/after visual */
+.ba-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+.ba-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.ba-before { background: #1A1A22; }
+.ba-after  { background: #041525; border-left: 2px solid var(--blue); }
+.ba-label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+.ba-icon {
+  font-size: 28px;
+  filter: grayscale(1);
+}
+.ba-icon-after {
+  filter: none;
+}
+.ba-text {
+  font-size: 8px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+  padding: 0 8px;
+}
+.ba-text-after { color: var(--blue); opacity: 0.8; }
+.ba-arrow {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px; height: 28px;
+  background: var(--blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  color: #fff;
+  z-index: 2;
+  box-shadow: 0 0 0 3px rgba(4,184,217,0.2);
+}
+
+/* lifestyle elements */
+.lifestyle-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(5,10,15,0.9) 0%, rgba(5,10,15,0.3) 50%, transparent 80%);
+  z-index: 2;
+}
+.lifestyle-emoji {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -65%);
+  font-size: 56px;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+  z-index: 1;
+}
+
+/* formula dots */
+.formula-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(255,255,255,0.04);
+  z-index: 1;
+}
+.formula-cell {
+  background: #060E18;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+}
+.formula-icon { font-size: 22px; }
+.formula-name {
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--blue);
+  text-align: center;
+}
+.formula-desc {
+  font-size: 7px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* depoimento */
+.quote-mark {
+  position: absolute;
+  top: 16px; left: 18px;
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--blue);
+  opacity: 0.15;
+  line-height: 1;
+  font-family: Georgia, serif;
+  z-index: 1;
+}
+.quote-text {
+  position: absolute;
+  inset: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 2;
+}
+.qt {
+  font-size: 13px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.4;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 12px;
+}
+.qt-author {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.qt-stars {
+  font-size: 12px;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+/* product with water */
+.water-effect {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, transparent 0%, rgba(4,80,120,0.3) 50%, rgba(4,184,217,0.15) 100%);
+  z-index: 1;
+}
+.water-lines {
+  position: absolute;
+  bottom: 18%; left: 0; right: 0;
+  z-index: 2;
+}
+.water-line {
+  height: 1px;
+  background: rgba(4,184,217,0.25);
+  margin-bottom: 4px;
+  border-radius: 1px;
+}
+.wl1 { width: 100%; opacity: 0.8; }
+.wl2 { width: 75%; margin-left: 12%; opacity: 0.5; }
+.wl3 { width: 55%; margin-left: 22%; opacity: 0.3; }
+
+/* steps */
+.steps {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 10px;
+  z-index: 2;
+}
+.step-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,0.06);
+  flex: 1;
+}
+.step-num {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--blue);
+  opacity: 0.4;
+  min-width: 28px;
+  font-variant-numeric: tabular-nums;
+}
+.step-content {}
+.step-title {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 2px;
+}
+.step-desc {
+  font-size: 8px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.4);
+}
+.step-emoji { font-size: 16px; margin-left: auto; }
+
+/* CTA card */
+.cta-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  z-index: 2;
+  padding: 20px;
+  text-align: center;
+}
+.cta-logo {
+  width: 36px; height: 36px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+  margin-bottom: 4px;
+}
+.cta-price {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+}
+.cta-price strong {
+  font-size: 28px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.03em;
+  display: block;
+  margin-top: 2px;
+}
+.cta-btn {
+  background: var(--blue);
+  color: var(--navy);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border-radius: 999px;
+  margin-top: 4px;
+}
+.cta-scarcity {
+  font-size: 8px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* blue glow bg for CTA */
+.p9 .mock-bg::after {
+  content: '';
+  position: absolute;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(4,184,217,0.18) 0%, transparent 70%);
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* decorative grid lines background */
+.grid-lines {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 24px 24px;
+  z-index: 0;
+}
+
+/* ── CARD INFO ─────────────────────────── */
+.card-info {
+  padding: 16px 18px 20px;
+}
+.post-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.post-num {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+}
+.post-type {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.type-launch  { background: rgba(4,184,217,0.12); color: var(--blue); }
+.type-life    { background: rgba(201,169,110,0.12); color: var(--gold); }
+.type-convert { background: rgba(168,212,122,0.12); color: #A8D47A; }
+
+.post-copy-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.post-copy-sub {
+  font-size: 10px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+.divider {
+  height: 1px;
+  background: rgba(255,255,255,0.05);
+  margin: 10px 0;
+}
+.copy-label {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+  margin-bottom: 4px;
+}
+.copy-text {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.55;
+  font-style: italic;
+}
+.hashtags {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--blue);
+  opacity: 0.7;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+.cta-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+}
+.cta-label span { color: rgba(255,255,255,0.5); }
+
+/* ── WEEK LABEL ─────────────────────────── */
+.week-label {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.12);
+  margin: 0 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.week-label::before, .week-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+}
+
+/* ── FOOTER ─────────────────────────────── */
+.footer {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 32px;
+}
+.footer-col h4 {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 12px;
+}
+.footer-col p, .footer-col li {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.7;
+}
+.footer-col ul { list-style: none; }
+.footer-col li::before { content: "–  "; color: rgba(255,255,255,0.15); }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <h1>Storyboard</h1>
+    <h2>Instagram Feed<br><span>CREST Sea Salt Spray</span></h2>
+  </div>
+  <div class="header-meta">
+    Grid 3×3 — 9 Posts<br>
+    Lançamento · Lifestyle · Conversão<br>
+    Tom Premium / Editorial<br>
+    Formato 1:1 (1080×1080 px)
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot dot-launch"></div> Lançamento</div>
+  <div class="legend-item"><div class="legend-dot dot-life"></div> Lifestyle</div>
+  <div class="legend-item"><div class="legend-dot dot-convert"></div> Conversão</div>
+</div>
+
+<div class="week-label">Linha 1 — Apresentação do Produto</div>
+
+<!-- GRID -->
+<div class="grid">
+
+  <!-- POST 1 — HERO LANÇAMENTO -->
+  <div class="card launch">
+    <div class="card-bar"></div>
+    <div class="mock p1">
+      <div class="mock-bg"></div>
+      <div class="grid-lines"></div>
+      <img src="product-white.png" alt="" class="prod-img">
+      <div class="overlay">
+        <div class="tag">✦ Lançamento</div>
+        <div>
+          <div class="headline">Seu cabelo<br><em>não pesa.</em><br>Ele revela.</div>
+          <div class="sub">Sea Salt Spray — 200ml</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-info">
+      <div class="post-meta">
+        <div class="post-num">Post 01</div>
+        <div class="post-type type-launch">Lançamento</div>
+      </div>
+      <div class="post-copy-title">Hero — Reveal do Produto</div>
+      <div class="post-copy-sub">Primeiro post da série. Produto em destaque, fundo escuro, identidade forte.</div>
+      <div class="divider"></div>
+      <div class="copy-label">Caption</div>
+      <div class="copy-text">Apresentamos o CREST Sea Salt Spray. Volume leve. Textura natural. Acabamento pós-praia — todo dia, mesmo longe do oceano.</div>
+      <div class="hashtags">#CREST #SeaSaltSpray #CapilarPremium #EfeitoPraia</div>
+      <div class="cta-label">CTA → <span>Link na bio · Saiba mais</span></div>
+    </div>
+  </div>
+
+  <!-- POST 2 — OCEANO / BRAND STORY -->
+  <div class="card launch">
+    <div class="card-bar"></div>
+    <div class="mock p2">
+      <div class="mock-bg"></div>
+      <div class="lifestyle-overlay"></div>
+      <div class="lifestyle-emoji">🌊</div>
+      <div class="overlay" style="justify-content: flex-end;">
+        <div class="tag">✦ Origem</div>
+        <div style="margin-top: 8px;">
+          <div class="headline">Nascido<br>do <em>oceano.</em><br>Feito pra ti.</div>
+          <div class="sub">Sal marinho. Ciência capilar. Uma fórmula.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-info">
+      <div class="post-meta">
+        <div class="post-num">Post 02</div>
+        <div class="post-type type-launch">Lançamento</div>
+      </div>
+      <div class="post-copy-title">Brand Story — A Origem</div>
+      <div class="post-copy-sub">Conecta o produto ao universo do mar. Constrói identidade emocional.</div>
+      <div class="divider"></div>
+      <div class="copy-label">Caption</div>
+      <div class="copy-text">O mar sempre soube o que o cabelo precisa. A gente só colocou isso num frasco. CREST — formulado com sal marinho real para entregar o que nenhum finalizador entrega.</div>
+      <div class="hashtags">#CREST #SeaSalt #BrandStory #Oceano</div>
+      <div class="cta-label">CTA → <span>Swipe nos próximos posts</span></div>
+    </div>
+  </div>
+
+  <!-- POST 3 — ANTES/DEPOIS -->
+  <div class="card launch">
+    <div class="card-bar"></div>
+    <div class="mock p3">
+      <div class="mock-bg"></div>
+      <div class="ba-container">
+        <div class="ba-side ba-before">
+          <div class="ba-label">Antes</div>
+          <div class="ba-icon">😐</div>
+          <div class="ba-text">Cabelo liso,<br>sem vida,<br>sem movimento</div>
+        </div>
+        <div class="ba-side ba-after">
+          <div class="ba-label" style="color: var(--blue)">Depois</div>
+          <div class="ba-icon ba-icon-after">😍</div>
+          <div class="ba-text ba-text-after">Volume leve,<br>textura natural,<br>efeito praia</div>
+        </div>
+        <div class="ba-arrow">→</div>
+      </div>
+      <div class="overlay" style="justify-content: flex-end; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);">
+        <div class="tag" style="margin-bottom: 0;">✦ Resultado Real</div>
+      </div>
+    </div>
+    <div class="card-info">
+      <div class="post-meta">
+        <div class="post-num">Post 03</div>
+        <div class="post-type type-launch">Lançamento</div>
+      </div>
+      <div class="post-copy-title">Antes & Depois — Resultado</div>
+      <div class="post-copy-sub">Demonstra o efeito. Pode usar foto real de cliente ou ilustração editorial.</div>
+      <div class="divider"></div>
+      <div class="copy-label">Caption</div>
+      <div class="copy-text">3 borrifadas. Sem pentear demais. Esse é o resultado. CREST transforma cabelo comum em cabelo com personalidade — em menos de 30 segundos.</div>
+      <div class="hashtags">#AnteseDepois #ResultadoReal #CREST #FinalizadorCapilar</div>
+      <div class="cta-label">CTA → <span>Comente "EU QUERO" 👇</span></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="week-label">Linha 2 — Lifestyle & Conteúdo</div>
+
+<div class="grid">
+
+  <!-- POST 4 — LIFESTYLE PRAIA -->
+  <div class="card life">
+    <div class="card-bar"></div>
+    <div class="mock p4">
+      <div class="mock-bg"></div>
+      <div class="lifestyle-overlay"></div>
+      <div class="lifestyle-emoji" style="top:40%">🏄</div>
+      <img src="product-beach.png" alt="" class="prod-img-small" style="opacity:0.8;">
+      <div class="overlay" style="justify-content: flex-end;">
+        <div class="tag tag-gold">✦ Lifestyle</div>
+        <div style="margin-top: 8px;">
+          <div class="headline headline-gold">O mar<br>pode esperar.<br><em>O look,</em> não.</div>
+          <div class="sub" style="color: rgba(255,220,150,0.5)">Estilo que começa no frasco.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-info">
+      <div class="post-meta">
+        <div class="post-num">Post 04</div>
+        <div class="post-type type-life">Lifestyle</div>
+      </div>
+      <div class="post-copy-title">Lifestyle — Praia / Verão</div>
+      <div class="post-copy-sub">Efeito aspiracional. Produto aparece de forma natural, não forçada.</div>
+      <div class="divider"></div>
+      <div class="copy-label">Caption</div>
+      <div class="copy-text">Quando o dia pede mais do que o básico. CREST na bolsa, look no ponto. Onde quer que o verão leve você.</div>
+      <div class="hashtags">#VidaNaPreia #SummerVibes #CREST #EfeitoPraia #StyleHair</div>
+      <div class="cta-label">CTA → <span>Salva esse post 🔖</span></div>
+    </div>
+  </div>
+
+  <!-- POST 5 — FÓRMULA / EDUCATIVO -->
+  <div class="card life">
+    <div class="card-bar"></div>
+    <div class="mock p5">
+      <div class="mock-bg"></div>
+      <div class="formula-grid">
+        <div class="formula-cell">
+          <div class="formula-icon">🧂</div>
+          <div class="formula-name">Sal Marinho</div>
+          <div class="formula-desc">Textura e volume real, como o oceano faz</div>
+        </div>
+        <div class="formula-cell">
+          <div class="formula-icon">💧</div>
+          <div class="formula-name">Hidratação</div>
+          <div class="formula-desc">Sem ressecar. Toque leve e natural</div>
+        </div>
+        <div class="formula-cell">
+          <div class="formula-icon">🌿</div>
+          <div class="formula-name">Extrato Marino</div>
+          <div class="formula-desc">Minerais do mar para brilho e definição</div>
+        </div>
+        <div class="formula-cell">
+          <div class="formula-icon">✨</div>
+          <div class="formula-name">Sem Álcool</div>
+          <div class="formula-desc">Fórmula que respeita o fio</div>
+        </div>
+      </div>
+      <div class="overlay" style="justify-content: flex-start;">
+        <div class="tag tag-gold">✦ A Fórmula</div>
+      </div>
+    </div>
+    <div class="card-info">
+      <div class="post-meta">
+        <div class="post-num">Post 05</div>
+        <div class="post-type type-life">Lifestyle</div>
+      </div>
+      <div class="post-copy-title">Educativo — A Fórmula</div>
+      <div class="post-copy-sub">Conteúdo técnico com visual premium. Educa sem perder o estilo.</div>
+      <div class="divider"></div>
+      <div class="copy-label">Caption</div>
+      <div class="copy-text">Cada ingrediente tem razão de existir. Sal marinho real, hidratação ativa, sem álcool. A fórmula CREST foi pensada para quem não abre mão de resultado E saúde do fio.</div>
+      <div class="hashtags">#Formula #CapilarPremium #SeaSalt #SemAlcool #CuidadoCapilar</div>
+      <div class="cta-label">CTA → <span>Qual ingrediente te surpreendeu?</span></div>
+    </div>
+  </div>
+
+  <!-- POST 6 — DEPOIMENTO -->
+  <div class="card life">
+    <div class="card-bar"></div>
+    <div class="mock p6">
+      <div class="mock-bg"></div>
+      <div class="grid-lines"></div>
+      <div class="quote-mark">"</div>
+      <div class="quote-text">
+        <div class="qt-stars">★★★★★</div>
+        <div class="qt">"Nunca imaginei que um spray podia mudar tanto o meu look. Uso todo dia — seco ou úmido. É viciante."</div>
+        <div class="qt-author">@mariana.surf · Cliente CREST</div>
+      </div>
+      <div class="overlay" style="justify-content: flex-end; background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%);">
+        <div class="tag tag-gold">✦ Depoimento</div>
+      </div>
+    </div>
+    <div class="card-info">
+      <div class="post-meta">
+        <div class="post-num">Post 06</div>
+        <div class="post-type type-life">Lifestyle</div>
+      </div>
+      <div class="post-copy-title">Prova Social — Depoimento</div>
+      <div class="post-copy-sub">Usa review real de cliente. Adiciona credibilidade e identificação.</div>
+      <div class="divider"></div>
+      <div class="copy-label">Caption</div>
+      <div class="copy-text">Quando os clientes falam por si mesmos ✨ Obrigado por cada review, cada foto, cada mensagem. Vocês são o motivo de fazermos o CREST cada vez melhor.</div>
+      <div class="hashtags">#ClientesCREST #Review #TestimonioCREST #AmeioCREST</div>
+      <div class="cta-label">CTA → <span>Conta a sua experiência 💬</span></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="week-label">Linha 3 — Conversão</div>
+
+<div class="grid">
+
+  <!-- POST 7 — PRODUTO NA ÁGUA -->
+  <div class="card convert">
+    <div class="card-bar"></div>
+    <div class="mock p7">
+      <div class="mock-bg"></div>
+      <div class="water-effect"></div>
+      <div class="water-lines">
+        <div class="water-line wl1"></div>
+        <div class="water-line wl2"></div>
+        <div class="water-line wl3"></div>
+      </div>
+      <img src="product-water-surface.png" alt="" class="prod-img-center" style="height:80%; z-index: 3;">
+      <div class="overlay" style="justify-content: flex-start;">
+        <div class="tag tag-green">✦ Destaque</div>
+      </div>
+      <div class="overlay" style="justify-content: flex-end; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);">
+        <div>
+          <div class="headline-sm" style="color:#fff">200ml de<br><span style="color: #A8D47A;">puro oceano.</span></div>
+          <div class="sub">Disponível agora · Link na bio</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-info">
+      <div class="post-meta">
+        <div class="post-num">Post 07</div>
+        <div class="post-type type-convert">Conversão</div>
+      </div>
+      <div class="post-copy-title">Produto Hero — Chamada de Compra</div>
+      <div class="post-copy-sub">Visual poderoso do produto. Primeiro empurrão para a venda.</div>
+      <div class="divider"></div>
+      <div class="copy-label">Caption</div>
+      <div class="copy-text">200ml do oceano, direto pro seu banheiro. CREST Sea Salt Spray. Disponível agora — link na bio.</div>
+      <div class="hashtags">#CREST #CompraAgora #SeaSaltSpray #CapilarPremium</div>
+      <div class="cta-label">CTA → <span>Link na bio 🔗</span></div>
+    </div>
+  </div>
+
+  <!-- POST 8 — COMO USAR / TUTORIAL -->
+  <div class="card convert">
+    <div class="card-bar"></div>
+    <div class="mock p8">
+      <div class="mock-bg"></div>
+      <div class="steps">
+        <div style="padding: 0 0 4px; z-index: 2;">
+          <div class="tag tag-green" style="font-size: 7px;">✦ Como Usar</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <div class="step-title">Borrife 3–6 vezes</div>
+            <div class="step-desc">Cabelo seco ou úmido. Distribua pelo comprimento.</div>
+          </div>
+          <div class="step-emoji">💨</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <div class="step-title">Modele com os dedos</div>
+            <div class="step-desc">Sem pentear demais. Deixe a textura aparecer.</div>
+          </div>
+          <div class="step-emoji">✋</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <div class="step-title">Reaplique na raiz</div>
+            <div class="step-desc">Para mais volume. Resultado em 30 segundos.</div>
+          </div>
+          <div class="step-emoji">⚡</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-info">
+      <div class="post-meta">
+        <div class="post-num">Post 08</div>
+        <div class="post-type type-convert">Conversão</div>
+      </div>
+      <div class="post-copy-title">Tutorial — Modo de Uso</div>
+      <div class="post-copy-sub">Remove objeções. Mostra como é simples. Reduz fricção de compra.</div>
+      <div class="divider"></div>
+      <div class="copy-label">Caption</div>
+      <div class="copy-text">Sem segredo. Sem técnica complicada. 3 passos e o resultado está na sua mão. Simples assim — e é por isso que funciona.</div>
+      <div class="hashtags">#ComoUsar #RotinaCapilar #CREST #Simples #Resultado</div>
+      <div class="cta-label">CTA → <span>Salva o tutorial 📌</span></div>
+    </div>
+  </div>
+
+  <!-- POST 9 — CTA FINAL -->
+  <div class="card convert">
+    <div class="card-bar"></div>
+    <div class="mock p9">
+      <div class="mock-bg"></div>
+      <div class="grid-lines"></div>
+      <div class="cta-center">
+        <img src="crest-logo-symbol.png" alt="CREST" class="cta-logo">
+        <div class="headline" style="font-size: 22px; line-height: 1.05;">O oceano<br>tá esperando.<br><em>E o frete?</em></div>
+        <div class="cta-price">
+          Sea Salt Spray 200ml
+          <strong>R$ 89,90</strong>
+        </div>
+        <div class="cta-btn">Comprar agora</div>
+        <div class="cta-scarcity">⚡ Estoque limitado · Envio hoje</div>
+      </div>
+    </div>
+    <div class="card-info">
+      <div class="post-meta">
+        <div class="post-num">Post 09</div>
+        <div class="post-type type-convert">Conversão</div>
+      </div>
+      <div class="post-copy-title">CTA Final — Compra Direta</div>
+      <div class="post-copy-sub">Post de fechamento. Urgência leve, preço, CTA claro. Fecha o ciclo do grid.</div>
+      <div class="divider"></div>
+      <div class="copy-label">Caption</div>
+      <div class="copy-text">Chegou a hora. R$ 89,90, entrega expressa e o cabelo que você sempre quis. Link na bio — clica e garante o seu CREST.</div>
+      <div class="hashtags">#CREST #LinkNaBio #CapilarPremium #SeaSaltSpray #BuyNow</div>
+      <div class="cta-label">CTA → <span>Link na bio · Garanta o seu 🌊</span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER NOTES -->
+<div class="footer">
+  <div class="footer-col">
+    <h4>Diretrizes Visuais</h4>
+    <ul>
+      <li>Fundo predominantemente escuro (navy #07111D)</li>
+      <li>Fontes Montserrat 800–900, all caps</li>
+      <li>Azul CREST (#04B8D9) como cor de acento</li>
+      <li>Produto sempre com drop shadow profundo</li>
+      <li>Grid lines sutis como textura de fundo</li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Cadência Sugerida</h4>
+    <ul>
+      <li>Post 1 — Segunda (lançamento âncora)</li>
+      <li>Post 2 — Terça (brand story)</li>
+      <li>Post 3 — Quarta (resultado)</li>
+      <li>Post 4 — Quinta (lifestyle)</li>
+      <li>Post 5 — Sexta (educativo)</li>
+      <li>Post 6 — Sábado (depoimento)</li>
+      <li>Post 7 — Segunda seguinte</li>
+      <li>Post 8 — Quarta seguinte</li>
+      <li>Post 9 — Sexta seguinte (fechar ciclo)</li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Notas de Produção</h4>
+    <ul>
+      <li>Todos os posts em 1080×1080 px (1:1)</li>
+      <li>Testar também em formato 4:5 (1080×1350)</li>
+      <li>Post 3 pode ser Reels/carrossel</li>
+      <li>Post 8 ideal como carrossel ou Reels curto</li>
+      <li>Substituir emojis por fotos reais quando disponível</li>
+      <li>Manter paleta escura para coesão no grid</li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>
